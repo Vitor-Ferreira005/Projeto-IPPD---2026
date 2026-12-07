@@ -105,8 +105,62 @@ int main() {
 ### Custo Computacional e Estratégia de Paralelização
 O custo está principalmente relacionado com a recursividade do código e testes de múltiplas possibilidades a cada movimento.
 Por isso foi decidido o uso de OpenMP e suas diretivas para paralelização de tarefas.
-As principais alterações
+As principais alterações no código foi o uso de uma _flag_ global para que todas as threads possam ser interrompidas quando a solução for encontrada; também, as variáveis relacionadas ao estado atual do tabuleiro
+tem escopo privado para cada _task_ para evitar sobreescrita incorreta dos dados.
+```
+atomic<bool> flag_solucao(false);
+...
+...
+...
+#pragma omp task firstprivate(temp, imove)
+          {
+            findtour(temp, imove + 1);
+          }
+```
+### Resultados e Limitações
+Ao implementar a paralelização de tarefas, o principal problema encontrado está no teste das possibilidades de movimento do cavalo: a cada iteração, é necessário explorar até oito diferentes movimentos,
+cada um deles pode levar à uma nova chamada recursiva. Portanto o número de _tasks_ criadas requer um controle para não sobrecarregar as threads, isso foi feito limitando a diretiva "#pragma omp task" para um número n de movimentos do cavalo. Levando em conta a representação da função recursiva como uma árvore, o código desenvolvido permite a criação de _tasks_ até uma profundidade n.
+```
 
+      //Paraleliza parte dos movimentos
+      if (imove < task_limite) {
+        //Variaveis privadas evitam sobreescritas da solucao
+        #pragma omp task firstprivate(temp, imove)
+          {
+            findtour(temp, imove + 1);
+          }
+
+        } else {
+                // Continua a busca sequencialmente
+                findtour(temp, imove + 1);
+          }
+  }
+}
+
+    // Aguarda as tarefas criadas
+    if (imove < task_limite) {
+        #pragma omp taskwait
+    }
+
+    return flag_solucao.load();
+}
+```
+### Testes da Versão Sequencial (tempo em ms)
+|Dimensão do Tabuleiro|Execução 1|Execução 2|Execução 3|Execução 4|Execução 5|Média|Desvio Padrão|
+|---|---|---|---|---|---|---|---|
+|5|11.0057|10.7802|11.0774|11.0402|10.7106|10.92|0.15|
+|6|362.416|359.042|362.924|359.104|361.916|361.31|1.83|
+|7|12167.8|12201.4|12177.6|12119.4|12169.6|12640.36|237.26|
+|8|16223.6|16257.5|16214.8|16199.3|16479.5|16406.94|215.70|
+
+### Testes da Versão Paralela
+#### Para _task_limite_ = 3 e dimensão do tabuleiro = 8
+|Nº de Threads|Execução 1|Execução 2|Execução 3|Execução 4|Execução 5|Média|Desvio Padrão|Speedup|
+|---|---|---|---|---|---|---|---|---|
+|2|766.902|764.180|757.423|763.065|760.296|
+|4|764.003|233.698|766.792|767.368|236.793|
+|8|266.996|776.957|238.885|239.017|238.097|
+|16|378.256|379.316|383.702|376.545|375.682|
 ### Ambiente de Testes
 CPU: 
 Memória: 16 GB
