@@ -162,6 +162,7 @@ cada um deles pode levar à uma nova chamada recursiva. Portanto o número de _t
 |8|266.996|776.957|238.885|239.017|238.097|351.9904|212.7666|46.61|5.83|
 |16|378.256|379.316|383.702|376.545|375.682|378.7002|2.8053|43.32|2.71|
 ### Ambiente de Testes
-CPU: 
-Memória: 16 GB
-Compilador: 
+CPU: intel i7 octocore  
+Memória: 16 GB  
+Compilador: g++
+S.O.: ZorinOS 18.1 (Ubuntu 24.04 LTS)
