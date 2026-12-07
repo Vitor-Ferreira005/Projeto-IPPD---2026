@@ -164,5 +164,5 @@ cada um deles pode levar à uma nova chamada recursiva. Portanto o número de _t
 ### Ambiente de Testes
 CPU: intel i7 octocore  
 Memória: 16 GB  
-Compilador: g++
-S.O.: ZorinOS 18.1 (Ubuntu 24.04 LTS)
+Compilador: g++  
+S.O.: ZorinOS 18.1 (Ubuntu 24.04 LTS)  
