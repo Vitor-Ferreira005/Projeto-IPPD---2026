@@ -102,5 +102,12 @@ int main() {
     return 0;
 }
 ```
-### Custo Computacional
+### Custo Computacional e Estratégia de Paralelização
+O custo está principalmente relacionado com a recursividade do código e testes de múltiplas possibilidades a cada movimento.
+Por isso foi decidido o uso de OpenMP e suas diretivas para paralelização de tarefas.
+As principais alterações
 
+### Ambiente de Testes
+CPU: 
+Memória: 16 GB
+Compilador: 
