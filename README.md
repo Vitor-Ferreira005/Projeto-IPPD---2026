@@ -167,7 +167,7 @@ cada um deles pode levar à uma nova chamada recursiva. Portanto o número de _t
 ![Gráfico](graph(1).PNG)  
 
 ### Ambiente de Testes
-CPU: intel i7 octocore  
+CPU: Intel® Core™ i7-10700 × 16 
 Memória: 16 GB  
-Compilador: g++  
+Compilador: g++ 13.3.0  
 S.O.: ZorinOS 18.1 (Ubuntu 24.04 LTS)  
