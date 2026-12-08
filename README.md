@@ -162,6 +162,7 @@ cada um deles pode levar à uma nova chamada recursiva. Portanto o número de _t
 |8|266.996|776.957|238.885|239.017|238.097|351.9904|212.7666|46.61|5.83|
 |16|378.256|379.316|383.702|376.545|375.682|378.7002|2.8053|43.32|2.71|  
 
+### Gráficos: Speedup X Threads & Eficiência X Threads
 ![Gráfico](graph.PNG)  
 ![Gráfico](graph(1).PNG)  
 
